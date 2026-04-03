@@ -1,0 +1,26 @@
+name: Discord Notify
+on:
+  repository_dispatch:
+    types: [send-discord]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to Discord
+        run: |
+          python3 -c "
+          import urllib.request, json, os
+          message = os.environ['MSG']
+          payload = json.dumps({'content': message}).encode('utf-8')
+          req = urllib.request.Request(
+              'https://discord.com/api/webhooks/1488899827545931900/2rY4A92_ukq4i-tZgQPaWbggs3N2x1bixsrJQH56rrGD4fLJZQjt_p4ND7TX31IoGe7q',
+              data=payload,
+              headers={'Content-Type': 'application/json', 'User-Agent': 'DiscordBot (kabu-report, 1.0)'},
+              method='POST'
+          )
+          with urllib.request.urlopen(req) as r:
+              print('Done:', r.status)
+          "
+        env:
+          MSG: ${{ github.event.client_payload.message }}
