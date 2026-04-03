@@ -10,9 +10,8 @@ jobs:
       - name: Post to Discord
         run: |
           python3 -c "
-          import urllib.request, json, os
-          message = os.environ['MSG']
-          payload = json.dumps({'content': message}).encode('utf-8')
+          import urllib.request, os
+          payload = os.environ['PAYLOAD_STR'].encode('utf-8')
           req = urllib.request.Request(
               'https://discord.com/api/webhooks/1488899827545931900/2rY4A92_ukq4i-tZgQPaWbggs3N2x1bixsrJQH56rrGD4fLJZQjt_p4ND7TX31IoGe7q',
               data=payload,
@@ -23,4 +22,4 @@ jobs:
               print('Done:', r.status)
           "
         env:
-          MSG: ${{ github.event.client_payload.message }}
+          PAYLOAD_STR: ${{ github.event.client_payload.payload_str }}
